@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6dfe8"><meta name="description" content="Nexora Brand Bangladesh — Clothing, shoes, books and curated products.">
+<title>Nexora Brand Bangladesh</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="storefront">
+  <div class="announcement">NEXORA BRAND BANGLADESH <span>•</span> Discover your everyday essentials.</div>
+  <header class="header">
+    <a class="brand" href="#home"><span class="brand-mark">✦</span><span>NEXORA <b>BRAND</b><small>BANGLADESH</small></span></a>
+    <nav class="head-actions"><a class="nav-link" href="#categories">Categories</a><a class="nav-link" href="#catalog">Shop</a><button id="adminLoginOpen" class="admin-login-btn">Login <span>↗</span></button></nav>
+  </header>
+  <main id="home">
+    <section class="brand-hero nexora-brand-hero"><div class="hero-copy"><span class="eyebrow"><i></i> NEXORA BRAND BANGLADESH</span><h1>Everyday essentials.<br><em>Elevated for you.</em></h1><p>Discover thoughtfully selected clothing, shoes, books and more—one destination for everything you love.</p><a href="#catalog" class="hero-cta">Explore collection <span>↘</span></a><div class="hero-proof"><span>✦ Curated products</span><span>✦ Easy ordering</span><span>✦ Friendly support</span></div></div><div class="hero-visual brand-visual"><div class="glow glow-a"></div><div class="glow glow-b"></div><div class="brand-hero-card"><span>THE NEXORA EDIT</span><strong>STYLE<br>YOUR<br>EVERYDAY.</strong><small>NEXORA BRAND · BANGLADESH</small></div><div class="float-tag tag-one">NEW<br>ARRIVALS ✦</div><div class="float-tag tag-two">MADE FOR<br>YOUR LIFE</div><div class="sparkle sp-one">✦</div><div class="sparkle sp-two">✧</div></div></section>
+    <section class="package-section" id="categories"><div class="section-heading"><div><span class="eyebrow">EXPLORE BY INTEREST</span><h2>Shop your way</h2><p>Clothing, footwear, books and more. New sections can be added by the admin anytime.</p></div></div><div id="categoryGrid" class="nexora-category-grid"><article class="nexora-category"><span>01</span><b>Clothing</b><small>Style essentials</small></article><article class="nexora-category"><span>02</span><b>Shoes</b><small>Step forward</small></article><article class="nexora-category"><span>03</span><b>Books</b><small>Read & grow</small></article><article class="nexora-category"><span>04</span><b>More</b><small>Explore everything</small></article></div></section>
+    <section class="package-section" id="catalog"><div class="section-heading"><div><span class="eyebrow">THE NEXORA COLLECTION</span><h2>Find your next favourite</h2><p>Browse our latest products and place your order in a few simple steps.</p></div></div><div id="productGrid" class="nexora-product-grid"><div class="empty-admin">Loading collection…</div></div></section>
+    <section id="promotionSection" class="package-section hidden"><div class="section-heading"><div><span class="eyebrow">OFFERS & UPDATES</span><h2>Featured promotions</h2></div></div><div id="publicAds" class="nexora-ad-grid"></div></section>
+  </main>
+  <footer class="footer"><a class="brand brand-light" href="#home"><span class="brand-mark">✦</span><span>NEXORA <b>BRAND</b><small>BANGLADESH</small></span></a><p>© <span id="year"></span> Nexora Brand Bangladesh. All rights reserved.</p><a href="mailto:nexorabrandbd@gmail.com">Contact support</a></footer>
+</div>
+<div id="adminRoot" class="admin-root hidden"></div>
+<div id="modalBackdrop" class="modal-backdrop hidden"><section class="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></section></div>
+<div id="toast" class="toast"></div>
+<script type="module" src="./app.js"></script>
+</body></html>

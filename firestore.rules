@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signedIn(){ return request.auth != null; }
+  function isAdmin(){ return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'; }
+  match /users/{uid} {
+   allow create: if signedIn() && request.auth.uid == uid && request.resource.data.role == 'customer';
+   allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+   allow update: if signedIn() && (isAdmin() || (request.auth.uid == uid && request.resource.data.role == resource.data.role));
+   allow delete: if isAdmin();
+  }
+  match /orders/{id} {
+   allow create: if request.resource.data.customerName is string && request.resource.data.customerName.size() >= 2 && request.resource.data.whatsapp is string && request.resource.data.status == 'Pending' && request.resource.data.source in ['website','product'];
+   allow read, update, delete: if isAdmin();
+  }
+  match /products/{id} { allow read: if true; allow write: if isAdmin(); }
+  match /categories/{id} { allow read: if true; allow write: if isAdmin(); }
+  match /ads/{id} { allow read: if true; allow write: if isAdmin(); }
+  match /paymentMethods/{id} { allow read: if resource.data.active == true || isAdmin(); allow write: if isAdmin(); }
+  match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
+  match /referralCodes/{id} { allow read: if signedIn(); allow write: if signedIn(); }
+ }
+}
